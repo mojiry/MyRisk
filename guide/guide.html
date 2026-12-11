@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>راهنمای بازی ریسک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 12mm 15mm 15mm; @bottom-center { content: "راهنمای بازی ریسک  •  " counter(page); font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 9pt; color: #5a6679; } }
+@page :first { margin: 0; @bottom-center { content: none; } }
+:root { --navy: #0b1a33; --navy2: #14305a; --gold: #c8960b; --gold2: #eab308; --ink: #1c2433; --mute: #5a6679; --paper: #fbf8f1; --line: #e1d9c4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); }
+body { font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.72; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { break-after: page; page-break-after: always; }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.foot { display: none; }
+.box, table, .units, .cardrow, .fig, svg, .steps li, .row { break-inside: avoid; page-break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+h1 { font-size: 20pt; margin: 0 0 2mm; color: var(--navy); font-weight: 800; }
+h2 { font-size: 13.5pt; margin: 4mm 0 1.5mm; color: var(--navy2); font-weight: 800; border-bottom: 1.5pt solid var(--gold2); padding-bottom: 1mm; }
+h3 { font-size: 11pt; margin: 2.5mm 0 .5mm; color: var(--gold); font-weight: 800; }
+p { margin: 1mm 0; text-align: justify; }
+ul, ol { margin: 1.5mm 0; padding-right: 6mm; }
+li { margin: .3mm 0; }
+b { font-weight: 800; }
+.num { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; background: var(--navy2); color: #fff; font-size: 10pt; font-weight: 800; margin-left: 2mm; vertical-align: middle; }
+.box { border-radius: 3mm; padding: 1.8mm 3.5mm; margin: 2mm 0; font-size: 9.5pt; }
+.box.tip { background: #fff6d8; border: 1pt solid var(--gold2); }
+.box.warn { background: #ffe9e6; border: 1pt solid #e07a6c; }
+.box.info { background: #e8f0fb; border: 1pt solid #8fb0e0; }
+.box b.t { display: block; color: var(--navy2); }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0; font-size: 9.3pt; }
+th { background: var(--navy2); color: #fff; padding: 1mm 2mm; font-weight: 600; }
+td { border-bottom: 1pt solid var(--line); padding: 1mm 2mm; text-align: center; background: #fff; }
+td.l { text-align: right; }
+.row { display: flex; gap: 4mm; align-items: flex-start; }
+.col { flex: 1; }
+.center { text-align: center; }
+.fig { text-align: center; margin: 2mm 0; }
+.fig figcaption, .cap { font-size: 9pt; color: var(--mute); margin-top: 1mm; }
+.spr-icon { display: inline-block; vertical-align: bottom; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
+.units { display: flex; justify-content: space-around; align-items: flex-end; background: linear-gradient(180deg, #dfe8f5, #c5d3e8); border-radius: 3mm; padding: 3mm 2mm 2mm; margin: 2mm 0; border: 1pt solid #a9bbd6; }
+.units .u { text-align: center; font-size: 10pt; }
+.units .u b { display: block; color: var(--navy2); }
+.cardrow { display: flex; gap: 3mm; justify-content: center; margin: 3mm 0; }
+.cardrow figure { margin: 0; text-align: center; font-size: 9pt; color: var(--mute); }
+.cardrow img { width: 30mm; border-radius: 2mm; border: 1pt solid #a99a6a; box-shadow: 0 1mm 2mm rgba(0, 0, 0, .3); display: block; }
+.dice { display: inline-grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 9mm; height: 9mm; padding: 1.2mm; border-radius: 1.6mm; background: #fff; border: 1pt solid #333; margin: 0 .6mm; vertical-align: middle; direction: ltr; }
+.dice.att { background: #c8960b; border-color: #6d4e00; }
+.dice i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #111; align-self: center; justify-self: center; opacity: 0; }
+.dice.att i { background: #fff; }
+.dice i.on { opacity: 1; }
+.cmp { display: flex; align-items: center; justify-content: center; gap: 5mm; margin: 2mm 0; flex-wrap: wrap; }
+.cmp .side { text-align: center; font-size: 9.5pt; }
+.pill { display: inline-block; padding: 0 3mm; border-radius: 10mm; font-size: 9.5pt; font-weight: 600; }
+.pill.win { background: #d6f2df; color: #176a34; }
+.pill.lose { background: #fbdcd7; color: #9b2a1c; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 2mm 0; }
+.steps li { counter-increment: s; position: relative; padding: 0 9mm 0 0; margin: 1.2mm 0; }
+.steps li::before { content: counter(s); position: absolute; right: 0; top: 1mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--navy2); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 10pt; }
+.bar { height: 4mm; border-radius: 2mm; background: #e6dfcc; overflow: hidden; position: relative; margin-top: 1mm; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #a47200, #eab308); }
+.small { font-size: 9.5pt; color: var(--mute); }
+
+/* ------------------------------ cover */
+.cover { background: radial-gradient(circle at 50% 28%, #1d4482, #08122a 70%); color: #fff; padding: 0; text-align: center; width: 210mm; height: 296.5mm; position: relative; overflow: hidden; }
+.cover .map { position: absolute; inset: 0; background: url(../../assets/img/map2.jpg) center / cover; opacity: .22; }
+.cover .inner { position: relative; padding-top: 34mm; }
+.cover h1 { color: #fff; font-size: 66pt; margin: 0; letter-spacing: 3pt; text-shadow: 0 2mm 8mm rgba(0, 0, 0, .6); background: linear-gradient(100deg, #ffe08a, #eab308 40%, #fff1c2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cover .sub { font-size: 17pt; margin-top: 2mm; color: #e8eefc; }
+.cover .hero { display: flex; justify-content: center; align-items: flex-end; gap: 6mm; margin-top: 22mm; }
+.cover .tag { margin-top: 22mm; font-size: 12pt; color: #f1d98a; }
+.cover .lan { position: absolute; bottom: 20mm; left: 0; right: 0; font-size: 10.5pt; color: #cfdcff; }
+.shot { position: relative; margin: 2mm 0 1mm; border-radius: 2.5mm; overflow: hidden; border: 1pt solid #12284d; box-shadow: 0 1mm 3mm rgba(0, 0, 0, .25); direction: ltr; }
+.shot img { width: 100%; display: block; }
+.nb { position: absolute; transform: translate(-50%, -50%); width: 7mm; height: 7mm; border-radius: 50%; background: #eab308; color: #0b1a33; font-weight: 800; font-size: 11pt; display: grid; place-items: center; border: 1.2pt solid #0b1a33; box-shadow: 0 .5mm 1.5mm rgba(0, 0, 0, .5); line-height: 1; }
+@media screen { body { max-width: 214mm; margin: 0 auto; box-shadow: 0 0 30px rgba(0, 0, 0, .25); } .page:not(.cover) { padding: 10mm 16mm; border-bottom: 1px dashed var(--line); } }
+.printbtn { position: fixed; top: 12px; left: 12px; z-index: 50; border: 0; border-radius: 10px; padding: 9px 16px; background: #14305a; color: #fff; font: 600 11pt 'Vazirmatn', Tahoma, sans-serif; cursor: pointer; box-shadow: 0 3px 12px rgba(0, 0, 0, .35); }
+.printbtn:hover { background: #a47200; }
+@media print { .printbtn { display: none; } }
+.tight { font-size: 9.2pt; line-height: 1.6; }
+.tight h1 { font-size: 18pt; }
+.tight h2 { margin-top: 3mm; }
+</style>
+</head>
+<body>
+<button class="printbtn" onclick="window.print()">🖨 چاپ / ذخیره به‌صورت PDF</button>
+
+<!-- ============================== COVER ============================== -->
+<section class="page cover">
+  <div class="map"></div>
+  <div class="inner">
+    <div class="center"><span class="spr-icon" style="width:56.1px;height:52.3px;background:url(../../assets/img/sprites/atlas/eab308.png) -7.2px -447.7px / 422.4px 563.2px no-repeat"></span></div>
+    <h1>ریسک</h1>
+    <div class="sub">نبرد برای تسخیر جهان</div>
+    <div class="sub" style="font-size:13pt;color:#f1d98a;margin-top:6mm">قوانین و راهنمای بازیکنان</div>
+    <div class="hero"><span class="spr-icon" style="width:37.2px;height:58.3px;background:url(../../assets/img/sprites/atlas/eab308.png) -94.2px -3.7px / 476.2px 634.9px no-repeat"></span> <span class="spr-icon" style="width:75.6px;height:63.2px;background:url(../../assets/img/sprites/atlas/eab308.png) -0.6px -127.1px / 476.2px 634.9px no-repeat"></span> <span class="spr-icon" style="width:77.5px;height:37.2px;background:url(../../assets/img/sprites/atlas/eab308.png) -1.9px -205.2px / 476.2px 634.9px no-repeat"></span> <span class="spr-icon" style="width:68.8px;height:74.4px;background:url(../../assets/img/sprites/atlas/eab308.png) -160.0px -238.7px / 476.2px 634.9px no-repeat"></span> <span class="spr-icon" style="width:83.1px;height:71.9px;background:url(../../assets/img/sprites/atlas/eab308.png) -234.4px -243.0px / 476.2px 634.9px no-repeat"></span></div>
+    <div class="tag">استراتژی • شانس • دیپلماسی</div>
+  </div>
+  <div class="lan">نسخهٔ چندنفرهٔ آنلاین — ۲ تا ۶ بازیکن • موبایل و رایانه • ربات در سه سطح</div>
+</section>
+
+<!-- ============================== 1: INTRO ============================== -->
+<section class="page">
+  <h1>۱. ریسک چیست؟</h1>
+  <p><b>ریسک</b> یک بازی استراتژیک جنگی روی نقشهٔ جهان است. هر بازیکن فرماندهٔ یک ارتش است و می‌خواهد با تقویت نیروها، حمله و سنجیدن شانس، قلمروهای بیشتری بگیرد و دشمنان را کنار بزند. بازی را آلبر لاموریس، فیلمساز فرانسوی، در سال ۱۹۵۷ با نام «فتح جهان» ساخت و بعدها شرکت پارکر برادرز آن را در سال ۱۹۵۹ با نام «ریسک» منتشر کرد.</p>
+  <div class="fig"><img src="../../assets/img/map2.jpg" style="width:86%;border-radius:3mm;border:1pt solid #a99a6a"><div class="cap">نقشهٔ بازی: ۴۲ قلمرو در ۶ قاره</div></div>
+  <h2>هدف بازی</h2>
+  <p>برنده کسی است که پیروزیِ انتخاب‌شده در شروع بازی را به دست آورد:</p>
+  <div class="row">
+    <div class="col box info"><b class="t">🌍 تسخیر کل جهان</b>گرفتن هر ۴۲ قلمرو</div>
+    <div class="col box info"><b class="t">🎯 ماموریت مخفی</b>انجام اولین نفرِ ماموریتی که فقط خودش می‌داند</div>
+  </div>
+  <p>در هر دو حالت، اگر همهٔ رقبا حذف شوند، آخرین بازیکن باقی‌مانده برنده است.</p>
+  <h2>در یک نگاه</h2>
+  <ol class="steps">
+    <li><b>استقرار:</b> در هر نوبت سرباز تازه می‌گیرید و روی قلمروهای خودتان می‌گذارید.</li>
+    <li><b>نبرد و جابجایی:</b> با تاس به همسایه‌ها حمله می‌کنید و سربازها را بین قلمروهای خودی جابجا می‌کنید.</li>
+    <li><b>پایان نوبت:</b> اگر دست‌کم یک قلمرو گرفته باشید، یک کارت جایزه می‌گیرید.</li>
+  </ol>
+  <div class="foot">راهنمای بازی ریسک • <b>۱</b></div>
+</section>
+
+<!-- ============================== 2: MAP & UNITS ============================== -->
+<section class="page">
+  <h1>۲. نقشه، قاره‌ها و سربازها</h1>
+  <h2>قاره‌ها و پاداششان</h2>
+  <p>نقشه ۴۲ قلمرو دارد که در ۶ قاره قرار گرفته‌اند. اگر <b>همهٔ</b> قلمروهای یک قاره را در اختیار داشته باشید، در ابتدای هر نوبت پاداش ثابت آن قاره را هم سرباز می‌گیرید.</p>
+  <table>
+    <tr><th>قاره</th><th>تعداد قلمرو</th><th>پاداش هر نوبت</th><th>قلمروهای مرزی (ورودی/خروجی)</th></tr>
+    <tr><td class="l">آمریکای شمالی</td><td>۹</td><td><b>+۵</b></td><td>۳ (آلاسکا، گرینلند، آمریکای مرکزی)</td></tr>
+    <tr><td class="l">آمریکای جنوبی</td><td>۴</td><td><b>+۲</b></td><td>۲ (ونزوئلا، برزیل)</td></tr>
+    <tr><td class="l">اروپا</td><td>۷</td><td><b>+۵</b></td><td>۴ (ایسلند، اوکراین، اروپای جنوبی و غربی)</td></tr>
+    <tr><td class="l">آفریقا</td><td>۶</td><td><b>+۳</b></td><td>۳ (شمال آفریقا، مصر، شرق آفریقا)</td></tr>
+    <tr><td class="l">آسیا</td><td>۱۲</td><td><b>+۷</b></td><td>۵ (اورال، کامچاتکا، افغانستان، ایران، سیام)</td></tr>
+    <tr><td class="l">استرالیا</td><td>۴</td><td><b>+۲</b></td><td>۱ (اندونزی)</td></tr>
+  </table>
+  <h2>همسایگی</h2>
+  <p>فقط به قلمروهای <b>مجاور</b> می‌توان حمله یا سرباز جابجا کرد. خطوط روی نقشه همسایگی را نشان می‌دهند. خط چین دو سرِ نقشه، آلاسکا را به کامچاتکا وصل می‌کند.</p>
+  <h2>یکان‌ها: هر آیکن چند سرباز است؟</h2>
+  <p>در بازی، تعداد سربازها با آیکن نشان داده می‌شود تا شمردنشان آسان باشد:</p>
+  <div class="units">
+    <div class="u"><span class="spr-icon" style="width:26.7px;height:60.1px;background:url(../../assets/img/sprites/atlas/eab308.png) -334.8px -2.5px / 476.2px 634.9px no-repeat"></span><b>پیاده‌نظام</b>= ۱ سرباز</div>
+    <div class="u"><span class="spr-icon" style="width:75.6px;height:63.2px;background:url(../../assets/img/sprites/atlas/eab308.png) -0.6px -127.1px / 476.2px 634.9px no-repeat"></span><b>سواره‌نظام</b>= ۵ سرباز</div>
+    <div class="u"><span class="spr-icon" style="width:77.5px;height:37.2px;background:url(../../assets/img/sprites/atlas/eab308.png) -1.9px -205.2px / 476.2px 634.9px no-repeat"></span><b>توپخانه</b>= ۱۰ سرباز</div>
+  </div>
+  <div class="box tip"><b class="t">مثال</b>۱۳ سرباز یعنی یک توپ + سه پیاده، و ۷ سرباز یعنی یک سوار + دو پیاده. هنگام استقرار با هر کلیک روی نقشه، از این ردیف کم می‌شود.</div>
+  <h2>شروع بازی</h2>
+  <table>
+    <tr><th>تعداد بازیکن</th><th>۲</th><th>۳</th><th>۴</th><th>۵</th><th>۶</th></tr>
+    <tr><td>سرباز اولیهٔ هر نفر</td><td>۴۰</td><td>۳۵</td><td>۳۰</td><td>۲۵</td><td>۲۰</td></tr>
+  </table>
+  <p>قلمروها به‌صورت تصادفی و تقریباً مساوی بین بازیکنان تقسیم می‌شوند (با ۴ یا ۵ بازیکن اختلاف یک قلمرو ممکن است). در هر قلمرو یک سرباز گذاشته می‌شود و بقیهٔ سربازها تصادفی بین قلمروهای همان بازیکن پخش می‌شوند. نفر شروع‌کننده هم تصادفی انتخاب می‌شود.</p>
+  <div class="foot">راهنمای بازی ریسک • <b>۲</b></div>
+</section>
+
+<!-- ============================== 3: TURN ============================== -->
+<section class="page">
+  <h1>۳. نوبت بازی</h1>
+  <p>نوبت هر بازیکن دو بخش اصلی و یک پایان دارد:</p>
+  <svg viewBox="0 0 700 120" style="width:100%;margin:2mm 0">
+    <defs><marker id="ar" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8z" fill="#c8960b"/></marker></defs>
+    <g font-family="Vazirmatn, Tahoma" font-size="15" text-anchor="middle">
+      <rect x="500" y="20" width="190" height="80" rx="14" fill="#14305a"/><text x="595" y="52" fill="#fff" font-weight="800">۱. استقرار</text><text x="595" y="76" fill="#cfdcff" font-size="12">سرباز تازه + مبادلهٔ کارت</text>
+      <rect x="255" y="20" width="190" height="80" rx="14" fill="#a47200"/><text x="350" y="52" fill="#fff" font-weight="800">۲. نبرد و جابجایی</text><text x="350" y="76" fill="#fff3c6" font-size="12">حمله و جابجایی به هر ترتیب</text>
+      <rect x="10" y="20" width="190" height="80" rx="14" fill="#2f6b3c"/><text x="105" y="52" fill="#fff" font-weight="800">۳. پایان نوبت</text><text x="105" y="76" fill="#d6f2df" font-size="12">کارت جایزه اگر فتحی داشتید</text>
+      <path d="M495 60H452" stroke="#c8960b" stroke-width="3" marker-end="url(#ar)"/>
+      <path d="M250 60H207" stroke="#c8960b" stroke-width="3" marker-end="url(#ar)"/>
+    </g>
+  </svg>
+
+  <h2>۱. استقرار</h2>
+  <p>در ابتدای نوبت سرباز تازه می‌گیرید:</p>
+  <div class="box info"><b class="t">سرباز نوبت = (تعداد قلمروها ÷ ۳، گرد به پایین؛ حداقل ۳) + پاداش قاره‌های کامل + سرباز مبادلهٔ کارت</b>
+  مثال: با ۱۲ تا ۱۴ قلمرو ۴ سرباز می‌گیرید؛ با ۲۱ قلمرو، ۷ سرباز؛ و با کمتر از ۹ قلمرو، ۳ سرباز.</div>
+  <p>همهٔ این سربازها را باید روی قلمروهای خودتان بگذارید (پراکنده یا یک‌جا). تا همه گذاشته نشود، نمی‌توانید حمله کنید. اگر کارت دارید و مبادله ممکن است، همین‌جا مبادله کنید.</p>
+
+  <h2>۲. نبرد و جابجایی</h2>
+  <p>بعد از استقرار هر چند بار و به هر ترتیب می‌توانید:</p>
+  <ul>
+    <li><b>حمله</b> به قلمرو دشمنِ مجاور (بخش بعد)؛</li>
+    <li><b>جابجایی</b> سرباز بین دو قلمرو مجاورِ خودی؛ هر چند بار، قبل یا بعد از حمله.</li>
+  </ul>
+  <p>یعنی می‌توانید «جابجایی ← حمله ← جابجایی ← حمله ← …» را بی‌نهایت تکرار کنید. فقط یک سرباز باید همیشه در قلمرو مبدأ بماند.</p>
+
+  <h2>۳. پایان نوبت</h2>
+  <p>وقتی کارتان تمام شد «پایان نوبت» را بزنید. اگر در این نوبت حداقل یک قلمرو فتح کرده باشید، <b>یک کارت</b> جایزه می‌گیرید (حداکثر یک کارت در هر نوبت، مهم نیست چند قلمرو فتح کنید).</p>
+  <div class="box warn"><b class="t">قلمروی که فقط یک سرباز دارد</b>نمی‌تواند حمله کند و نمی‌تواند سرباز به جای دیگر بفرستد.</div>
+  <div class="foot">راهنمای بازی ریسک • <b>۳</b></div>
+</section>
+
+<!-- ============================== 4: BATTLE ============================== -->
+<section class="page">
+  <h1>۴. قوانین نبرد</h1>
+  <p>برای حمله باید از قلمروی با <b>حداقل ۲ سرباز</b> به قلمرو دشمنِ مجاور حمله کنید.</p>
+  <h2>تاس‌ها</h2>
+  <table>
+    <tr><th></th><th>مهاجم</th><th>مدافع</th></tr>
+    <tr><td>تعداد تاس</td><td>۱ تا ۳ تاس (انتخاب شما؛ حداکثر یکی کمتر از سربازهای قلمرو مبدأ)</td><td>۱ یا ۲ تاس (خودکار؛ تا دو سرباز)</td></tr>
+  </table>
+  <p>تاس‌ها از بزرگ به کوچک چیده و <b>جفت‌جفت</b> مقایسه می‌شوند: بزرگ‌ترین مهاجم با بزرگ‌ترین مدافع، دومی با دومی. در هر جفت، تاس بزرگ‌تر می‌برد و بازندهٔ آن جفت <b>یک سرباز</b> از دست می‌دهد. <b>در تساوی، مدافع می‌برد.</b></p>
+  <div class="box tip"><b class="t">مثال ۱: مهاجم با ۳ تاس، مدافع با ۲ تاس</b>
+    <div class="cmp">
+      <div class="side">مهاجم<br><span class="dice att"><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i></span><span class="dice att"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span><span class="dice att"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
+      <div class="side">مدافع<br><span class="dice def"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span><span class="dice def"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
+    </div>
+    ۶ در برابر ۵ ← <span class="pill win">مهاجم می‌برد</span> &nbsp; ۴ در برابر ۳ ← <span class="pill win">مهاجم می‌برد</span> (تاس سوم مهاجم جفت ندارد). مدافع <b>۲ سرباز</b> از دست می‌دهد.</div>
+  <div class="box tip"><b class="t">مثال ۲: تساوی</b>
+    <div class="cmp">
+      <div class="side">مهاجم<br><span class="dice att"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span><span class="dice att"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></span></div>
+      <div class="side">مدافع<br><span class="dice def"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span><span class="dice def"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></span></div>
+    </div>
+    ۵ در برابر ۵ ← <span class="pill lose">تساوی؛ مدافع می‌برد</span> &nbsp; ۳ در برابر ۴ ← <span class="pill lose">مدافع می‌برد</span>. مهاجم <b>۲ سرباز</b> از دست می‌دهد.</div>
+  <h2>فتح قلمرو</h2>
+  <p>وقتی آخرین سرباز مدافع بمیرد، قلمرو مال شماست. دست‌کم به‌اندازهٔ تعداد تاس آخرین پرتاب سرباز وارد قلمرو جدید می‌شود و با اسلایدر می‌توانید سربازهای بیشتری از مبدأ هم بفرستید (یک سرباز همیشه در مبدأ می‌ماند).</p>
+  <div class="units" style="justify-content:center;gap:12mm"><span class="spr-icon" style="width:71.4px;height:53.4px;background:url(../../assets/img/sprites/atlas/eab308.png) -7.2px -65.4px / 460.8px 614.4px no-repeat"></span> <span class="spr-icon" style="width:49.8px;height:57.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -83.4px -61.8px / 460.8px 614.4px no-repeat"></span> <span class="spr-icon" style="width:75.0px;height:55.8px;background:url(../../assets/img/sprites/atlas/3b82f6.png) -383.4px -6.0px / 460.8px 614.4px no-repeat"></span> <span class="spr-icon" style="width:63.6px;height:44.4px;background:url(../../assets/img/sprites/atlas/3b82f6.png) -390.6px -71.4px / 460.8px 614.4px no-repeat"></span></div>
+  <h2>حملهٔ پیوسته</h2>
+  <p>دکمهٔ «حملهٔ پیوسته» همان حمله را با ۳ تاس پشت‌سرهم تکرار می‌کند تا قلمرو فتح شود یا مبدأ به یک سرباز برسد. فقط تاس آخرین دور در انیمیشن نمایش داده می‌شود و جمع تلفات می‌آید.</p>
+  <h2>حذف یک بازیکن</h2>
+  <p>اگر آخرین قلمرو یک بازیکن را بگیرید، او حذف می‌شود و <b>همهٔ کارت‌هایش مال شما</b> می‌شود. اگر با این کارت‌ها ۵ کارت یا بیشتر (در حالت ستاره‌ای: ستارهٔ کافی) داشته باشید، قبل از ادامهٔ حمله باید مبادله کنید.</p>
+  <div class="foot">راهنمای بازی ریسک • <b>۴</b></div>
+</section>
+
+<!-- ============================== 5: CARDS ============================== -->
+<section class="page">
+  <h1>۵. کارت‌ها</h1>
+  <p>با فتح قلمرو (یک کارت در هر نوبت) کارت می‌گیرید. هر کارت نام یک قلمرو و یک نماد دارد. دو کارت جوکر هم در بسته هست. کارت‌ها را می‌توان در مرحلهٔ استقرار با سرباز تازه مبادله کرد. دو سیستم وجود دارد که در شروع بازی انتخاب می‌شود.</p>
+  <div class="cardrow">
+    <figure><img src="../../assets/img/cards/infantry.jpg">پیاده‌نظام</figure>
+    <figure><img src="../../assets/img/cards/cavalry.jpg">سواره‌نظام</figure>
+    <figure><img src="../../assets/img/cards/artillery.jpg">توپخانه</figure>
+    <figure><img src="../../assets/img/cards/wild.jpg">جوکر</figure>
+  </div>
+  <h2>⚔️ سیستم کلاسیک (نمادها)</h2>
+  <p>هر <b>۳ کارتِ مجاز</b> را می‌توانید مبادله کنید:</p>
+  <ul>
+    <li>سه کارت با <b>یک نماد</b> (مثلاً سه پیاده‌نظام)،</li>
+    <li>سه کارت با <b>سه نمادِ متفاوت</b>،</li>
+    <li>یا هر ترکیبی که شامل <b>جوکر</b> باشد و مجاز بماند.</li>
+  </ul>
+  <p>پاداش مبادله با هر دفعه بیشتر می‌شود (برای کل بازی، بین همهٔ بازیکن‌ها مشترک):</p>
+  <table>
+    <tr><th>مبادلهٔ</th><th>۱</th><th>۲</th><th>۳</th><th>۴</th><th>۵</th><th>۶</th><th>۷ به بعد</th></tr>
+    <tr><td>سرباز</td><td><b>۴</b></td><td><b>۶</b></td><td><b>۸</b></td><td><b>۱۰</b></td><td><b>۱۲</b></td><td><b>۱۵</b></td><td>۵ تا بیشتر از قبلی</td></tr>
+  </table>
+  <p><b>جایزهٔ قلمرو:</b> اگر قلمرو یکی از سه کارتِ مبادله‌شده مال شما باشد، <b>۲ سرباز جایزه</b> هم مستقیم روی همان قلمرو می‌نشیند. اگر ۵ کارت یا بیشتر دارید، باید قبل از حمله مبادله کنید.</p>
+  <h2>⭐ سیستم ستاره‌ای</h2>
+  <p>هر کارت ۱ یا ۲ ستاره دارد (پیاده‌نظام و جوکر ۲ ستاره‌اند، بقیه ۱ ستاره). به آستانه‌ای می‌رسید (پیش‌فرض <b>۱۰ ستاره</b>، قابل تنظیم بین ۵ تا ۲۰) و آن‌گاه کارت‌ها را مبادله می‌کنید:</p>
+  <ul>
+    <li>کارت‌هایی انتخاب کنید که جمع ستاره‌هایشان به آستانه برسد، بدون کارت اضافه (اگر ضعیف‌ترین کارت را برداریم باید زیر آستانه بماند).</li>
+    <li><b>پاداش = مجموع ستاره‌های انتخاب‌شده</b> (مثلاً ۱۰ ستاره ← ۱۰ سرباز). پاداش با تعداد دفعات بیشتر نمی‌شود.</li>
+    <li>اگر مجموع ستاره‌هایتان به آستانه برسد، باید مبادله کنید.</li>
+  </ul>
+  <div class="box tip"><b class="t">در بازی ما</b>روی هر کارتِ پنل خود بزنید تا بزرگ شود و بین کارت‌ها ورق بزنید. دکمهٔ «انتخاب خودکار» ترکیب مجاز را برایتان می‌گیرد و در ابتدای نوبت، اگر مبادله ممکن باشد، خودِ بازی یادآوری می‌کند.</div>
+  <div class="foot">راهنمای بازی ریسک • <b>۵</b></div>
+</section>
+
+<!-- ============================== 6: WIN TYPES ============================== -->
+<section class="page">
+  <h1>۶. انواع پیروزی</h1>
+  <h2>🌍 تسخیر کل جهان</h2>
+  <p>بازی وقتی تمام می‌شود که یک نفر <b>هر ۴۲ قلمرو</b> را داشته باشد (یا همهٔ رقبا حذف شده باشند). بازی کامل‌تر و طولانی‌تر است.</p>
+  <h2>🎯 ماموریت مخفی</h2>
+  <div class="row">
+    <div class="col">
+      <p>به هر بازیکن یک ماموریت مخفی داده می‌شود که فقط خودش می‌بیند (در پنل خود، اولین کارت). <b>اولین نفری که ماموریتش را کامل کند برنده است</b>؛ بازی کوتاه‌تر می‌شود و حدس زدنِ هدف رقبا بخشی از لذتش است.</p>
+      <p>برای دیدن ماموریت، روی کارت «ماموریت مخفی» در پنل فرماندهی بزنید.</p>
+    </div>
+    <div class="col center"><div class="cardrow"><figure><img src="../../assets/img/cards/mission.jpg" style="width:44mm">ماموریت مخفی</figure></div></div>
+  </div>
+  <p>ماموریت‌ها:</p>
+  <table>
+    <tr><th>نوع</th><th>مثال</th></tr>
+    <tr><td class="l">تسخیر دو قاره</td><td class="l">آسیا + آمریکای جنوبی • آسیا + آفریقا • آمریکای شمالی + آفریقا • آمریکای شمالی + استرالیا</td></tr>
+    <tr><td class="l">دو قاره + یک قارهٔ دلخواه</td><td class="l">اروپا + آمریکای جنوبی + یک قارهٔ دیگر • اروپا + استرالیا + یک قارهٔ دیگر</td></tr>
+    <tr><td class="l">تسخیر قلمرو</td><td class="l">۲۴ قلمرو؛ یا ۱۸ قلمرو که در هر کدام دست‌کم ۲ سرباز دارید</td></tr>
+    <tr><td class="l">نابود کردن یک بازیکن</td><td class="l">حذف کامل ارتش یک بازیکن مشخص</td></tr>
+  </table>
+  <div class="box warn"><b class="t">ماموریت «نابود کردن»</b>اگر بازیکن هدف را کس دیگری حذف کند، ماموریت شما به «تسخیر ۲۴ قلمرو» تبدیل می‌شود. اگر خودتان او را حذف کنید، ماموریت کامل است.</div>
+  <p>ماموریت بلافاصله پس از هر کار شما بررسی می‌شود (استقرار، فتح، جابجایی). ماموریت‌ها طوری پخش می‌شوند که هیچ‌دو بازیکنی ماموریت یکسان نداشته باشند. در پایان بازی ماموریت همهٔ بازیکن‌ها برای مقایسه فاش می‌شود.</p>
+  <div class="box info"><b class="t">کدام را انتخاب کنم؟</b>«تسخیر جهان» برای شب‌های طولانی و استراتژی خالص؛ «ماموریت مخفی» برای بازی سریع‌تر و پرغافلگیری. هر کدام را با هر سیستم کارتی (کلاسیک یا ستاره‌ای) می‌توان ترکیب کرد.</div>
+  <div class="foot">راهنمای بازی ریسک • <b>۶</b></div>
+</section>
+
+<!-- ============================== 7: OUR GAME I ============================== -->
+<section class="page tight">
+  <h1>۷. راهنمای بازی ما</h1>
+  <h2>ساختن و پیوستن</h2>
+  <ol class="steps">
+    <li>میزبان <b>شرط پیروزی</b> و <b>سیستم کارت</b> را انتخاب می‌کند و برای هر <b>صندلی</b> مشخص می‌کند: «انسان (آنلاین)» یا «ربات» (با سطح و نام دلخواه).</li>
+    <li>با «ساخت اتاق بازی» یک <b>لینک دعوت</b> ساخته می‌شود. لینک را برای دوستانتان بفرستید؛ از هرجا (حتی با گوشی) می‌توانند وارد شوند.</li>
+    <li>هر بازیکن نام خودش را می‌نویسد و صندلی می‌گیرد. در اتاق انتظار هر کس می‌تواند نام خودش را عوض کند و میزبان نام و سطح ربات‌ها را عوض می‌کند.</li>
+    <li>میزبان «شروع بازی» را می‌زند (یا صندلی‌های خالی را با ربات پر می‌کند).</li>
+  </ol>
+  <div class="box tip"><b class="t">اگر لینک باز نشد</b>مطمئن شوید میزبان صفحهٔ بازی را باز نگه داشته است. روی بعضی شبکه‌ها (مثل برخی اینترنت‌های موبایل) اتصال مستقیم ممکن نیست؛ شبکهٔ دیگری را امتحان کنید.</div>
+  <h2>صفحهٔ بازی</h2>
+  <div class="shot"><img src="figures/game-screen.jpg"><span class="nb" style="left:12.07%;top:6.90%">۱</span><span class="nb" style="left:24.67%;top:10.91%">۲</span><span class="nb" style="left:97.38%;top:46.55%">۴</span><span class="nb" style="left:86.61%;top:9.58%">۶</span><span class="nb" style="left:52.49%;top:0.67%">۷</span></div>
+  <div class="cap center">نمونهٔ واقعی صفحهٔ بازی (شمارهٔ ۳ و ۵ در این لحظه دیده نمی‌شوند)</div>
+  <table>
+    <tr><td style="width:9mm"><b>۱</b></td><td class="l"><b>گزارش بازی (سمت چپ):</b> همهٔ رخدادها؛ خط‌های مربوط به شما پررنگ‌اند.</td></tr>
+    <tr><td><b>۲</b></td><td class="l"><b>نقشه:</b> با موس یا انگشت زوم و جابجا کنید. نگه‌داشتن موس روی هر قلمرو اطلاعاتش را نشان می‌دهد.</td></tr>
+    <tr><td><b>۳</b></td><td class="l"><b>پنجرهٔ حمله/جابجایی:</b> بعد از انتخاب قلمرو، کنار مقصد باز می‌شود؛ × برای بستن (در تصویر نیست).</td></tr>
+    <tr><td><b>۴</b></td><td class="l"><b>پنل فرماندهی:</b> دکمه‌های استقرار، پایان نوبت، مبادلهٔ کارت.</td></tr>
+    <tr><td><b>۵</b></td><td class="l"><b>کارت‌ها:</b> زیر پنل فرماندهی؛ اولین کارت ماموریت مخفی است و برای بزرگ‌کردن روی هر کارت بزنید (در تصویر نیست).</td></tr>
+    <tr><td><b>۶</b></td><td class="l"><b>بازیکنان:</b> نوبت فعلی با حاشیهٔ رنگی، سرباز و کارت هر نفر.</td></tr>
+    <tr><td><b>۷</b></td><td class="l"><b>نوار بالا:</b> مرحلهٔ فعلی، منو (☰) و دکمهٔ صدا (🔊).</td></tr>
+  </table>
+  <div class="foot">راهنمای بازی ریسک • <b>۷</b></div>
+</section>
+
+<!-- ============================== 8: OUR GAME II ============================== -->
+<section class="page tight">
+  <h1>۸. بازی ما، قدم‌به‌قدم</h1>
+  <h2>۱. استقرار سرباز</h2>
+  <p>پنل فرماندهی تعداد سربازهای باقی‌مانده را با آیکن نشان می‌دهد. با کلیک روی هر قلمروی خودتان سرباز می‌گذارید:</p>
+  <div class="units">
+    <div class="u"><b>×۱</b>یکی در هر کلیک</div><div class="u"><b>×۵</b>پنج‌تا در هر کلیک</div><div class="u"><b>×۱۰</b>ده‌تا در هر کلیک</div><div class="u"><b>همه</b>همه در یک کلیک</div>
+  </div>
+  <h2>۲. حمله</h2>
+  <ol class="steps">
+    <li>روی قلمرو خودی با حداقل ۲ سرباز بزنید (قلمروهای مجاز می‌درخشند).</li>
+    <li>روی قلمرو دشمنِ مجاور (حاشیهٔ قرمز) بزنید. کنار آن پنجره‌ای باز می‌شود.</li>
+    <li>تعداد تاس (🎲۱/۲/۳) یا «🔥 حملهٔ پیوسته» را بزنید.</li>
+    <li>نتیجهٔ تاس‌ها لحظه‌ای نمایش داده می‌شود و بعد اثر نبرد (سقوط سربازها، انفجار، گاهی توپ) پخش می‌شود. همین انتخاب باقی می‌ماند تا دوباره حمله کنید.</li>
+  </ol>
+  <div class="units" style="justify-content:center;gap:10mm"><span class="spr-icon" style="width:31.4px;height:51.7px;background:url(../../assets/img/sprites/atlas/eab308.png) -20.9px -3.3px / 422.4px 563.2px no-repeat"></span> <span class="spr-icon" style="width:65.5px;height:49.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -6.6px -60.0px / 422.4px 563.2px no-repeat"></span> <span class="spr-icon" style="width:84.0px;height:39.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -134.0px -157.0px / 384.0px 512.0px no-repeat"></span> <span class="spr-icon" style="width:69.9px;height:17.1px;background:url(../../assets/img/sprites/atlas/3b82f6.png) -276.7px -89.7px / 422.4px 563.2px no-repeat"></span> <span class="spr-icon" style="width:52.2px;height:46.8px;background:url(../../assets/img/sprites/atlas/eab308.png) -174.2px -232.2px / 345.6px 460.8px no-repeat"></span></div>
+  <h2>۳. جابجایی</h2>
+  <p>قلمرو خودی با حداقل ۲ سرباز را بزنید، سپس یکی از همسایه‌های <b>خودیِ</b> آن را (حاشیهٔ سبز). در پنجرهٔ <span class="spr-icon" style="width:26.8px;height:22.4px;background:url(../../assets/img/sprites/atlas/eab308.png) -0.2px -45.1px / 169.0px 225.3px no-repeat"></span> باز شده، با نوار تعداد را بدهید و «انتقال» را بزنید. هر چند بار بخواهید می‌توانید تکرار کنید.</p>
+  <h2>۴. پایان نوبت و کارت</h2>
+  <p>«پایان نوبت» را در پنل فرماندهی بزنید. اگر در ابتدای نوبت مبادلهٔ کارت ممکن باشد، بازی با یک پنجره به شما یادآوری می‌کند: یا × بزنید و ادامه دهید، یا «🃏 مبادلهٔ کارت‌ها» را بزنید تا صفحهٔ انتخاب کارت باز شود.</p>
+  <h2>حس بازی: رخدادهای شخصی</h2>
+  <p>بازی برای هر بازیکن واکنش جداگانه دارد، پس بدون نگاه‌کردن به لاگ می‌فهمید چه شده:</p>
+  <table>
+    <tr><th style="width:42mm">چه شد؟</th><th>چه می‌بینید و می‌شنوید</th></tr>
+    <tr><td class="l">به قلمرو شما حمله شد</td><td class="l">شیپور هشدار، حلقهٔ هشدار روی قلمرو و کارت «⚠️ به … حمله شد!»</td></tr>
+    <tr><td class="l">سربازان شما کشته شدند</td><td class="l">انفجار سنگین، لرزش صفحه، چشمک قرمز پنل</td></tr>
+    <tr><td class="l">قلمرو شما فتح شد</td><td class="l">گونگ غم‌انگیز، تاریکی صفحه و کارت «💔 از دست دادید»</td></tr>
+    <tr><td class="l">شما قلمرو فتح کردید</td><td class="l">فانفار پیروزی، درخشش طلایی، پرچم و کارت «🏴 فتح شد!»</td></tr>
+    <tr><td class="l">شما حذف شدید / بردید</td><td class="l">صدای شکست یا پیروزی، و در پایان گزارش کامل</td></tr>
+  </table>
+  <div class="box tip"><b class="t">پنل فرماندهی</b>تعداد قلمرو و سرباز شما، فلش تغییرات (▲ ▼) «از ابتدای نوبتت»، سهم شما از هر قاره (👑 اگر کامل شد) و آمار نبردتان (سربازان نابودشده، تلفات، فتوحات و قلمروهای از دست‌رفته).</div>
+  <div class="foot">راهنمای بازی ریسک • <b>۸</b></div>
+</section>
+
+<!-- ============================== 9: OUR GAME III ============================== -->
+<section class="page tight">
+  <h1>۹. موبایل، صدا و گزارش</h1>
+  <h2>📱 بازی با موبایل</h2>
+  <ul>
+    <li>نقشه را با <b>دو انگشت</b> زوم و با <b>یک انگشت</b> جابجا کنید (دکمه‌های ＋ − ⤢ هم هست).</li>
+    <li>پنل فرماندهی درست زیر نقشه است تا دکمه‌ها بدون اسکرول زیاد در دسترس باشند.</li>
+    <li>با رسیدن نوبت شما، گوشی لرزش کوتاهی می‌دهد.</li>
+  </ul>
+  <h2>🔊 صدا</h2>
+  <p>همهٔ صداها داخل بازی ساخته می‌شوند و با دکمهٔ 🔊 بالای صفحه قطع/وصل می‌شوند. هر بازیکن صدای سربازهایش کمی زیر و بم متفاوت دارد، پس با گوش هم می‌فهمید چه کسی حرکت می‌کند. اگر بخواهید صدای واقعی بگذارید، فایل را با نام همان صدا در پوشهٔ <span dir="ltr">assets/audio</span> قرار دهید و در <span dir="ltr">sounds.json</span> شروع و طول صدا را تعیین کنید.</p>
+  <h2>🌐 مدیریت بازی (میزبان)</h2>
+  <ul>
+    <li>از منوی ☰ می‌توانید لینک دعوت را دوباره کپی کنید و نام خود یا ربات‌ها را عوض کنید.</li>
+    <li>اگر بازیکنی غایب است، «او را به ربات بسپارید».</li>
+    <li>بازی روی دستگاه میزبان ذخیره می‌شود و هر بازیکن یک نسخهٔ پشتیبان رمزنگاری‌شده دارد؛ با همان دستگاه دوباره وارد شوید و ادامه دهید. بازی‌های تمام‌شده در «🌐 بازی‌ها و تاریخچه» می‌مانند.</li>
+  </ul>
+  <h2>📊 گزارش پایان بازی</h2>
+  <p>برای هر بازی گزارشی ساخته می‌شود: برنده و نوع پیروزی (تسخیر جهان، ماموریت یا حذف رقبا)، سکوی نفرات برتر، برای هر بازیکن تعداد قلمرو و سرباز نهایی، آمار نبرد، ماموریت (انجام یا ناتمام)، نمودار تغییر قلمروها در دورها و نقشهٔ پایانی.</p>
+  <div class="row" style="align-items:flex-end;justify-content:center;margin:3mm 0">
+    <div class="center"><span class="spr-icon" style="width:49.0px;height:52.8px;background:url(../../assets/img/sprites/atlas/eab308.png) -291.5px -504.9px / 422.4px 563.2px no-repeat"></span><div class="cap">برنده</div></div>
+    <div class="center"><span class="spr-icon" style="width:58.3px;height:46.2px;background:url(../../assets/img/sprites/atlas/eab308.png) -146.3px -449.4px / 422.4px 563.2px no-repeat"></span><div class="cap">تاج فتح</div></div>
+    <div class="center"><span class="spr-icon" style="width:39.6px;height:53.9px;background:url(../../assets/img/sprites/atlas/eab308.png) -85.2px -448.3px / 422.4px 563.2px no-repeat"></span><div class="cap">حذف شدن</div></div>
+    <div class="center"><span class="spr-icon" style="width:47.3px;height:54.5px;background:url(../../assets/img/sprites/atlas/eab308.png) -292.1px -446.6px / 422.4px 563.2px no-repeat"></span><div class="cap">از دست دادن قلمرو</div></div>
+    <div class="center"><span class="spr-icon" style="width:55.6px;height:52.8px;background:url(../../assets/img/sprites/atlas/eab308.png) -217.3px -447.2px / 422.4px 563.2px no-repeat"></span><div class="cap">نابودی رقیب</div></div>
+    <div class="center"><span class="spr-icon" style="width:56.1px;height:52.3px;background:url(../../assets/img/sprites/atlas/eab308.png) -7.2px -447.7px / 422.4px 563.2px no-repeat"></span><div class="cap">حمله</div></div>
+  </div>
+  <h2>🤖 ربات‌ها</h2>
+  <table>
+    <tr><th>سطح</th><th>رفتار</th><th>سهم برد در بازی سه‌نفره</th></tr>
+    <tr><td><b>خنگول</b></td><td class="l">تصادفی؛ بی‌دلیل می‌ایستد و جابجایی نمی‌کند</td><td>۰٪</td></tr>
+    <tr><td><b>زرنگ</b></td><td class="l">سربازها را روی مرز پرتهدید می‌گذارد و با برتری آشکار حمله می‌کند</td><td>۳۲٪</td></tr>
+    <tr><td><b>نابغه</b></td><td class="l">نیرو را روی یک نقطهٔ حمله جمع می‌کند، قاره‌ها و حذف رقیب را هدف می‌گیرد</td><td><b>۶۸٪</b></td></tr>
+  </table>
+  <p class="small">اعداد از ۶۰ بازی آزمایشی (تسخیر جهان) است؛ جزئیات در پروندهٔ <span dir="ltr">docs/AI_LEVELS.md</span>.</p>
+  <div class="foot">راهنمای بازی ریسک • <b>۹</b></div>
+</section>
+
+<!-- ============================== 10: TIPS & FAQ ============================== -->
+<section class="page">
+  <h1>۱۰. نکات تاکتیکی و پرسش‌های رایج</h1>
+  <h2>نکات تاکتیکی</h2>
+  <ul>
+    <li><b>قاره‌های کوچک را زود بگیرید:</b> استرالیا (فقط یک قلمروی مرزی: اندونزی) و آمریکای جنوبی (دو قلمروی مرزی) قلمرو کم و پاداش ثابت دارند و نگه‌داشتنشان ارزان است.</li>
+    <li><b>مرزهای کم را نگه دارید:</b> هر قاره چند «ورودی» دارد؛ سربازهایتان را روی آن ورودی‌ها بگذارید، نه جاهای امن.</li>
+    <li><b>تمرکز نیرو بهتر از پراکندگی است:</b> ربات «نابغه» همین کار را می‌کند. یک قلمرو پرنیرو بر ده قلمرو ضعیف می‌چربد.</li>
+    <li><b>هر نوبت یک قلمرو بگیرید:</b> حتی یک فتح کوچک یک کارت می‌آورد.</li>
+    <li><b>مبادلهٔ کارت را به‌جا انجام دهید:</b> پاداش‌ها بالا می‌روند؛ با ۵ کارت اجبار است.</li>
+    <li><b>در ماموریت مخفی</b> هدفتان را لو ندهید و حرکات رقبا را برای حدس ماموریتشان تماشا کنید.</li>
+    <li><b>جابجایی آزاد را به‌کار ببرید:</b> قبل از حمله نیرو را به مرز بیاورید و بعد از حمله، دوباره پشت خط مقدم را پر کنید.</li>
+  </ul>
+  <h2>پرسش‌های رایج</h2>
+  <h3>چرا فقط ۴ سرباز گرفتم و ۳ نه؟</h3>
+  <p>سرباز هر نوبت «قلمروها ÷ ۳» (گرد به پایین) است و حداقل ۳. با ۱۲ تا ۱۴ قلمرو، ۴ می‌شود. پاداش قاره‌ها هم جداگانه اضافه می‌شود.</p>
+  <h3>چرا نمی‌توانم حمله کنم؟</h3>
+  <p>مبدأ باید حداقل ۲ سرباز داشته باشد، مقصد باید دشمن و مجاور باشد، همهٔ سربازهای استقرار باید گذاشته شده باشند و اگر کارت‌هایتان اجباری است، اول مبادله کنید.</p>
+  <h3>بازیکنی قطع شد؛ چه کنم؟</h3>
+  <p>بازی نزد میزبان مانده است. اگر میزبان بیش از ۱۵ دقیقه ناپدید شود، یکی از بازیکنان می‌تواند با موافقت بقیه «ادعای میزبانی» کند و بازی ادامه پیدا می‌کند. او با همان دستگاه دوباره وارد می‌شود. اگر نیامد، میزبان از منوی ☰ او را به ربات می‌سپارد.</p>
+  <h3>می‌توانم بازی را وسط کار رها کنم؟</h3>
+  <p>بله. از لیست «بازی‌ها و تاریخچه» با «ادامه» برمی‌گردید.</p>
+  <h3>رنگ قرمز چرا نیست؟</h3>
+  <p>قرمز فقط برای جلوه‌های خسارت و نابودی رزرو شده است تا حس بدِ تلفات با رنگ تیم‌ها قاطی نشود. رنگ پیش‌فرض میزبان طلایی است.</p>
+  <div class="center" style="margin-top:6mm"><span class="spr-icon" style="width:28.5px;height:47.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -19.0px -3.0px / 384.0px 512.0px no-repeat"></span> <span class="spr-icon" style="width:28.5px;height:47.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -137.0px -3.0px / 384.0px 512.0px no-repeat"></span> <span class="spr-icon" style="width:55.5px;height:60.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -129.0px -192.5px / 384.0px 512.0px no-repeat"></span> <span class="spr-icon" style="width:61.0px;height:51.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -62.0px -102.5px / 384.0px 512.0px no-repeat"></span> <span class="spr-icon" style="width:62.5px;height:30.0px;background:url(../../assets/img/sprites/atlas/eab308.png) -1.5px -165.5px / 384.0px 512.0px no-repeat"></span></div>
+  <div class="center" style="margin-top:3mm;font-weight:800;color:var(--navy2);font-size:15pt">موفق باشید، فرمانده! ⚔️</div>
+  <div class="foot">راهنمای بازی ریسک • <b>۱۰</b></div>
+</section>
+</body>
+</html>

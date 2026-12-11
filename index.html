@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060b16">
+<title>ریسک من — نبرد برای جهان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/css/style.css?v=1796958511">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============================ LOBBY ============================ -->
+<section id="lobby" class="screen">
+  <div class="lobby-wrap">
+    <header class="hero">
+      <div class="hero-main"><div class="logo">⚔️</div><div><h1>ریسک من</h1><p>نبرد برای تسخیر جهان — استراتژی، شانس و دیپلماسی</p></div></div>
+      <div class="hero-actions"><a class="btn" href="guide/guide.html" target="_blank" rel="noopener">📖 راهنمای بازی</a><button class="btn hidden" id="installBtn">⬇️ نصب برنامه</button><button class="btn saved-toggle" id="savedToggle">🌐 بازی‌ها و تاریخچه</button></div>
+      <div class="hero-chips"><span>🌐 چندنفره آنلاین</span><span>📱 موبایل و رایانه</span><span>🤖 ربات در سه سطح</span><span>🎲 ۲ تا ۶ بازیکن</span></div>
+    </header>
+
+    <div class="lobby-grid">
+      <div class="col">
+        <div class="glass panel sec">
+          <div class="sec-banner b-win"><span class="sec-no">۱</span><h2>🏆 شرط پیروزی</h2></div>
+          <div class="sec-body">
+            <div class="choices" data-opt="win">
+              <label class="choice active"><input type="radio" name="win" value="world" checked>
+                <i class="ch-ico">🌍</i><div><b>تسخیر کل جهان</b><span>اولین کسی که هر ۴۲ قلمرو را بگیرد برنده است.</span></div><em class="ch-tick">✓</em></label>
+              <label class="choice"><input type="radio" name="win" value="mission">
+                <i class="ch-ico">🎯</i><div><b>ماموریت مخفی</b><span>به هر بازیکن یک ماموریت پنهان داده می‌شود؛ اولین نفرِ موفق برنده است.</span></div><em class="ch-tick">✓</em></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass panel sec">
+          <div class="sec-banner b-cards"><span class="sec-no">۲</span><h2>🃏 سیستم کارت‌ها</h2></div>
+          <div class="sec-body">
+            <div class="choices" data-opt="cards">
+              <label class="choice active"><input type="radio" name="cards" value="classic" checked>
+                <i class="ch-ico">⚔️</i><div><b>کلاسیک (نمادها)</b><span>پیاده‌نظام، سواره‌نظام، توپخانه — ست‌های سه‌تایی با پاداش فزاینده.</span></div><em class="ch-tick">✓</em></label>
+              <label class="choice"><input type="radio" name="cards" value="stars">
+                <i class="ch-ico">⭐</i><div><b>ستاره‌ای</b><span>هر کارت ۱ یا ۲ ستاره دارد؛ با رسیدن به آستانه، به‌تعداد ستاره‌ها سرباز می‌گیرید.</span></div><em class="ch-tick">✓</em></label>
+            </div>
+            <div id="starRow" class="star-row hidden">
+              <label>آستانهٔ ستاره‌ها
+                <input type="number" id="starThreshold" min="5" max="20" value="10"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass panel seats-panel">
+        <h2><span class="sec-no">۳</span> 👥 صندلی‌ها</h2>
+        <div class="seg" id="countSeg"></div>
+        <div id="playerRows" class="player-rows"></div>
+        <button id="startBtn" class="btn primary big">ساخت اتاق بازی</button>
+        <p class="hint">صندلی اول مال شماست (میزبان). برای هر صندلی «انسان» یک لینک دعوت ساخته می‌شود تا دوستانتان از گوشی یا رایانهٔ خود از هرجا بپیوندند. صندلی‌های ربات خودشان بازی می‌کنند.</p>
+      </div>
+    </div>
+
+    <div class="glass panel" id="savedBox">
+      <h2>🌐 بازی‌ها و اتاق‌ها <button class="btn sm" id="savedClose" style="float:left">✕ بستن</button></h2>
+      <div class="join-code"><input type="text" id="roomCode" placeholder="کد اتاق (۱۲ حرف)" maxlength="12" dir="ltr"><button class="btn" id="roomGo">ورود</button></div>
+      <div id="savedList" class="saved-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== WAITING ROOM ====================== -->
+<section id="room" class="screen hidden">
+  <div class="lobby-wrap narrow">
+    <header class="hero small"><h1>اتاق بازی</h1><p id="roomSub"></p></header>
+    <div class="glass panel">
+      <h2>🔗 لینک دعوت</h2>
+      <div class="invite"><input type="text" id="inviteLink" readonly dir="ltr"><button class="btn primary" id="copyInvite">کپی</button></div>
+      <p class="hint" id="lanHint"></p>
+      <div id="ipChoices" class="ip-choices"></div>
+      <h2>🪑 بازیکنان</h2>
+      <div id="seatList" class="seat-list"></div>
+      <div id="hostControls" class="hidden">
+        <label class="check"><input type="checkbox" id="fillAi"> صندلی‌های خالی را با ربات (زرنگ) پر کن</label>
+        <button class="btn good big" id="beginBtn">شروع بازی</button>
+      </div>
+      <p class="hint hidden" id="guestWait">منتظر شروع بازی توسط میزبان…</p>
+      <div class="actions-row"><button class="btn" id="roomLeave">بازگشت</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ REPORT =========================== -->
+<section id="report" class="screen hidden">
+  <div class="report-wrap">
+    <div class="rp-top"><button class="btn" id="rpBack">⟶ بازگشت</button></div>
+    <div id="reportBody"></div>
+  </div>
+</section>
+
+<!-- ============================= GAME ============================ -->
+<section id="game" class="screen hidden">
+  <header class="topbar glass">
+    <div class="tb-left">
+      <button class="icon-btn" id="menuBtn" title="منو">☰</button>
+      <button class="icon-btn" id="sndBtn" title="صدا">🔊</button>
+      <div class="turn-chip" id="turnChip"></div>
+    </div>
+    <ol class="phases" id="phaseBar">
+      <li data-phase="draft">استقرار</li><li data-phase="attack">نبرد و جابجایی</li>
+    </ol>
+    <div class="tb-right" id="topInfo"></div>
+  </header>
+
+  <div class="players-bar glass" id="playersBar"></div>
+
+  <main class="stage">
+    <aside class="side">
+      <div class="glass card" id="myPanel"></div>
+    </aside>
+
+    <div class="map-wrap" id="mapWrap">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="zoom">
+        <button id="zIn" aria-label="بزرگ‌نمایی">＋</button><button id="zOut" aria-label="کوچک‌نمایی">－</button><button id="zReset" aria-label="نمای کامل">⤢</button>
+      </div>
+      <div id="tooltip" class="tooltip glass hidden"></div>
+      <div id="actPop" class="actpop glass hidden"></div>
+      <div id="diceBox" class="dice-box glass hidden"></div>
+      <div id="banner" class="banner hidden"></div>
+      <div id="toasts" class="toasts"></div>
+    </div>
+
+    <aside class="logside">
+      <div class="glass card log-card"><h3>📜 گزارش بازی</h3><div id="logList" class="log"></div></div>
+    </aside>
+  </main>
+
+</section>
+
+<!-- ============================ MODALS =========================== -->
+<div id="modal" class="modal hidden"><div class="modal-card glass" id="modalCard"></div></div>
+<div id="confetti" class="confetti hidden"></div>
+
+<div id="fxFlash"></div>
+<div id="fxCard" class="hidden"></div>
+
+<script src="assets/js/vendor/peerjs.min.js?v=1796958511"></script>
+<script src="assets/js/engine.js?v=1796958511"></script>
+<script src="assets/js/net.js?v=1796958511"></script>
+<script src="assets/js/sfx.js?v=1796958511"></script>
+<script src="assets/js/sprites.js?v=1796958511"></script>
+<script src="assets/js/app.js?v=1796958511"></script>
+<div class="dev-credit">طراحی و توسعه: محمد مهدی مجیری · آمار استفاده بی‌نام است (بدون کوکی و بدون داده‌ی شخصی)</div>
+<script>window.RISK_STATS_URL = "https://riskgame.goatcounter.com/count";</script>
+<script src="assets/js/pwa.js?v=1796958511"></script>
+<script src="assets/js/stats.js?v=1796958511"></script>
+</body>
+</html>
