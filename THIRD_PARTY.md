@@ -6,7 +6,8 @@
 | [GoatCounter](https://www.goatcounter.com) `count.js` (`assets/js/vendor/count.js`) | Anonymous event counts, no cookies | ISC — https://opensource.org/licenses/ISC |
 | [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font | Loaded at runtime from Google Fonts, not bundled | SIL OFL 1.1 |
 
-Artwork (map, cards, lobby pictures, unit sprites, icon) and sound effects were created or supplied by the project author.
+Artwork (map, cards, lobby pictures, unit sprites, icon) was generated with Google Gemini ("Nano Banana").
+Sound effects come from [Pixabay](https://pixabay.com/) under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
 
 ## PeerJS license
 
