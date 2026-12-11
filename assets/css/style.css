@@ -646,3 +646,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
 .host-banner { position: fixed; top: 8px; inset-inline: 8px; z-index: 60; margin-inline: auto; max-width: 560px; text-align: center; padding: 8px 12px;
   border-radius: 12px; background: rgba(120, 53, 15, .92); border: 1px solid rgba(251, 191, 36, .6); color: #fde68a; font-size: 13px; backdrop-filter: blur(8px); }
 .host-banner .btn { margin-inline-start: 8px; }
+
+/* App icon as the lobby logo */
+.hero img.logo { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; box-shadow: 0 0 0 1px rgba(234,179,8,.45), 0 8px 26px rgba(90,176,255,.45); }
+@media (max-width: 700px) { .hero img.logo { width: 56px; height: 56px; border-radius: 14px; } }
